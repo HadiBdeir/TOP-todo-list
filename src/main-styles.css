@@ -1,0 +1,199 @@
+/* 1. Use a more intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 3. Allow percentage-based heights in the body */
+body {
+  min-height: 100vh;
+  line-height: 1.5; /* improve readability */
+  -webkit-font-smoothing: antialiased; /* improve font rendering on some devices */
+  font-family: "Courier Prime", "Roboto Condensed", "sans-serif";
+  font-size: 1rem;
+  word-spacing: 0.05rem;
+}
+
+/* 4. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 5. Make form elements inherit font styles */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 6. Avoid text inflation on smaller screens */
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+/* 7. Remove list styles (optional, only for lists with a specific role) */
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+}
+
+/* 8. Ensure text wraps correctly */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+#todo-list-app {
+  display: grid;
+  grid-template-columns: auto 4fr;
+}
+
+#main {
+  background-color: #fffdf5;
+  height: 100vh;
+  background-image: linear-gradient(to right, #ccc 1px, transparent 1px),
+    linear-gradient(to bottom, #ccc 1px, transparent 1px);
+  background-size: 30px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.side-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 300px;
+  gap: 3px;
+}
+
+.side-bar-item {
+  width: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  padding: 20px 40px;
+  transition: transform 0.3s ease, background-color 0.1s ease;
+}
+
+.side-bar-item-smart-sort {
+  width: 250px;
+  text-align: left;
+  transition: transform 0.3s ease, background-color 0.1s ease;
+  padding: 10px 40px;
+}
+
+.side-bar-item:hover,
+.side-bar-item-smart-sort:hover {
+  outline: 2px solid rgba(83, 82, 68, 0.24);
+  background-color: lightgoldenrodyellow;
+  border-radius: 15px;
+  transform: translateX(10px);
+}
+
+.selected-project-item {
+  background-color: #a78bfa;
+  transform: translateX(10px);
+  width: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  border-radius: 12px;
+  padding: 20px 40px;
+}
+
+.side-bar-title-text {
+  align-self: flex-start;
+  padding-left: 20px;
+}
+
+#new-projects-button {
+  width: 250px;
+  padding: 10px 40px;
+  text-align: left;
+  transition: transform 0.3s ease, background-color 0.1s ease;
+  background-color: #fbbf24;
+  border: 2px solid #1e1e21;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0px #1e1e21;
+  margin-top: auto;
+  margin-bottom: 20px;
+}
+
+#new-projects-button:hover {
+  transform: translate(-3px, -3px);
+  background-color: #fac94c;
+}
+
+.new-task-button {
+  width: 150px;
+  padding: 12px 24px;
+  text-align: center;
+  border-radius: 50px;
+  background-color: #1e1e21;
+  color: green;
+  color: white;
+  justify-self: flex-end;
+  margin: 20px 40px;
+  transition: transform 0.2s ease;
+}
+
+.new-task-button:hover {
+  transform: scale(1.04);
+}
+
+.delete-project-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fbbf24;
+  padding: 1rem;
+  border-radius: 12px;
+  outline: 2px solid #1e1e21;
+  box-shadow: 4px 4px 0px #1e1e21;
+  transition: transform 0.3s ease, background-color 0.1s ease;
+}
+
+.delete-project-button:hover {
+  transform: translate(-3px, -3px);
+  background-color: #fac94c;
+}
+
+.task-cards-container {
+  display: flex;
+  gap: 10px;
+}
+
+.task-card {
+  display: flex;
+  background-color: white;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  outline: 2px solid #1e1e21;
+  width: 10rem;
+  height: 6rem;
+}
