@@ -1,5 +1,10 @@
 import "./main-styles.css";
 import displayProjects from "./display-projects.js";
+import allTasksClick from "./all-tasks.js";
+import todaysTasksClick from "./todays-task.js";
+import weeksTasksClick from "./this-week-task.js";
+import importantTasksClick from "./important-task.js";
+import "./select-smart-task.js";
 
 const todoListApp = document.querySelector("#todo-list-app");
 
@@ -26,11 +31,13 @@ const addProjectsButton = document.querySelector("#new-projects-button");
 let project;
 
 document.addEventListener("DOMContentLoaded", () => {
+  allTasksClick();
+  todaysTasksClick();
+  weeksTasksClick();
+  importantTasksClick();
   addProjectsButton.addEventListener("click", () => {
     project = prompt("Project Name:");
     console.log(project);
     displayProjects(project, projectsCardBody);
   });
 });
-
-const main = document.querySelector("#main");
