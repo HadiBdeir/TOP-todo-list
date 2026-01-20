@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TODO LIST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="todo-list-app">
+      <div id="side-bar">
+        <h1 class="todo-text side-bar-title-text">ToDo</h1>
+        <h3 class="smart-sort-text side-bar-title-text">SMART SORT</h3>
+        <div id="smart-sort-body">
+          <p id="all-tasks">All</p>
+          <p id="today-tasks">Today</p>
+          <p id="this-week-tasks">This Week</p>
+          <p id="high-priority-tasks">Important</p>
+        </div>
+        <h3 class="side-bar-title-text">PROJECTS</h3>
+        <div id="projects-body"></div>
+        <div id="new-project-button">+ NEW PROJECTS</div>
+      </div>
+      <div id="main"></div>
+      <div id="add-project-card">
+        <div class="project-card-content">
+          <p>New Project</p>
+          <input id="project-title" placeholder="Title" required />
+          <div class="project-actions">
+            <button id="save-project">Save</button>
+            <button id="cancel-project">Cancel</button>
+          </div>
+        </div>
+      </div>
+      <div id="add-task-card">
+        <div class="task-card-content">
+          <p>New Task</p>
+          <input id="task-title" placeholder="Title" required />
+          <input id="task-desc" placeholder="Description" />
+          <div class="task-actions">
+            <button id="save-task">Save</button>
+            <button id="cancel-task">Cancel</button>
+          </div>
+          <form class="importance-buttons-form">
+            <div class="casual-div">
+              <input
+                type="radio"
+                id="casual"
+                name="importance"
+                value="casual"
+                checked
+              />
+              <label for="casual">Casual</label>
+            </div>
+            <div class="important-div">
+              <input
+                type="radio"
+                id="important"
+                name="importance"
+                value="Important"
+              />
+              <label for="important">Important</label>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
