@@ -14,6 +14,7 @@ export default function todaysTasksClick() {
 
     const title = document.createElement("h1");
     title.textContent = "Today";
+    title.classList.add("smart-sort-body-title");
 
     mainBody.append(title, taskCardsContainer);
 

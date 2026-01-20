@@ -12,7 +12,7 @@ export default function (taskCardsContainer, mainBody, projectInfo) {
   const taskDesc = document.getElementById("task-desc");
   const saveTask = document.getElementById("save-task");
   const cancelTask = document.getElementById("cancel-task");
-  let taskImportance = "casual";
+  let taskImportance = "Casual";
 
   let importanceInput = document.querySelectorAll('input[name="importance"]');
 
@@ -41,7 +41,6 @@ export default function (taskCardsContainer, mainBody, projectInfo) {
       description: taskDesc.value,
       id: crypto.randomUUID(),
       project: projectInfo,
-      projectID: projectInfo.id,
       importance: taskImportance,
 
       date: new Date(),
@@ -57,7 +56,7 @@ export default function (taskCardsContainer, mainBody, projectInfo) {
     taskDesc.value = "";
     importanceInput = "";
     document.getElementById("casual").checked = true;
-    taskImportance = "casual";
+    taskImportance = "Casual";
     addTaskCard.style.display = "none";
 
     mainBody.classList.remove("main-body-grayed");
@@ -69,7 +68,7 @@ export default function (taskCardsContainer, mainBody, projectInfo) {
     taskTitle.value = "";
     taskDesc.value = "";
     document.getElementById("casual").checked = true;
-    taskImportance = "casual";
+    taskImportance = "Casual";
     mainBody.classList.remove("main-body-grayed");
     document.getElementById("side-bar").classList.remove("side-bar-grayed");
   };

@@ -11,6 +11,8 @@ export default function weeksTasksClick() {
 
     const title = document.createElement("h1");
     title.textContent = "This week";
+    title.classList.add("smart-sort-body-title");
+
     mainBody.append(title);
 
     const taskCardsContainer = document.createElement("div");

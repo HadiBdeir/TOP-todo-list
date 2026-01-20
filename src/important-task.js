@@ -14,47 +14,40 @@ export default function importantTasksClick() {
 
     const title = document.createElement("h1");
     title.textContent = "Important";
+    title.classList.add("smart-sort-body-title");
 
     mainBody.append(title, taskCardsContainer);
 
     console.log("Todays tasks:");
     allTasks.forEach((task) => {
-      if (allTasks)
-        if (task.importance === "important") {
-          console.log(task.title, task.description);
+      if (task.importance === "Important") {
+        console.log(task.title, task.description);
 
-          const taskTitle = document.createElement("h2");
-          const taskDescription = document.createElement("p");
-          const deleteTask = document.createElement("button");
-          const taskImportance = document.createElement("div");
-          deleteTask.textContent = "❌";
+        const taskTitle = document.createElement("h2");
+        const taskDescription = document.createElement("p");
+        const deleteTask = document.createElement("button");
+        const taskImportance = document.createElement("div");
+        deleteTask.textContent = "❌";
 
-          deleteTask.addEventListener("click", () => {
-            const pIndex = task.project.tasks.findIndex(
-              (t) => t.id === task.id
-            );
-            if (pIndex > -1) task.project.tasks.splice(pIndex, 1);
+        deleteTask.addEventListener("click", () => {
+          const pIndex = task.project.tasks.findIndex((t) => t.id === task.id);
+          if (pIndex > -1) task.project.tasks.splice(pIndex, 1);
 
-            const aIndex = allTasks.findIndex((t) => t.id === task.id);
-            if (aIndex > -1) allTasks.splice(aIndex, 1);
+          const aIndex = allTasks.findIndex((t) => t.id === task.id);
+          if (aIndex > -1) allTasks.splice(aIndex, 1);
 
-            taskDiv.remove();
-          });
+          taskDiv.remove();
+        });
 
-          const taskDiv = document.createElement("div");
-          taskTitle.textContent = task.title;
-          taskDescription.textContent = task.description;
-          taskImportance.textContent = task.importance;
-          taskDiv.classList.add("task-card");
+        const taskDiv = document.createElement("div");
+        taskTitle.textContent = task.title;
+        taskDescription.textContent = task.description;
+        taskImportance.textContent = task.importance;
+        taskDiv.classList.add("task-card");
 
-          taskDiv.append(
-            taskImportance,
-            taskTitle,
-            taskDescription,
-            deleteTask
-          );
-          taskCardsContainer.append(taskDiv);
-        }
+        taskDiv.append(taskTitle, taskDescription, taskImportance, deleteTask);
+        taskCardsContainer.append(taskDiv);
+      }
     });
     mainBody.append(taskCardsContainer);
   });

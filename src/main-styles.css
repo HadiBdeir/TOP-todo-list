@@ -73,12 +73,16 @@ h6 {
   position: relative;
   background-color: #fffdf5;
   height: 100vh;
-  background-image: linear-gradient(to right, #ccc 1px, transparent 1px),
+  background-image:
+    linear-gradient(to right, #ccc 1px, transparent 1px),
     linear-gradient(to bottom, #ccc 1px, transparent 1px);
   background-size: 30px 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  /* display: grid; */
+  /* grid-template-columns: 1fr; */
+  /* grid-template-rows: auto 1fr; */
+  align-items: start;
+  justify-items: flex-start;
+  padding: 20px 40px;
 }
 
 .side-bar {
@@ -96,13 +100,17 @@ h6 {
   justify-content: space-between;
   text-align: left;
   padding: 20px 40px;
-  transition: transform 0.3s ease, background-color 0.1s ease;
+  transition:
+    transform 0.3s ease,
+    background-color 0.1s ease;
 }
 
 .side-bar-item-smart-sort {
   width: 250px;
   text-align: left;
-  transition: transform 0.3s ease, background-color 0.1s ease;
+  transition:
+    transform 0.3s ease,
+    background-color 0.1s ease;
   padding: 10px 40px;
 }
 
@@ -146,11 +154,13 @@ h6 {
   padding-left: 20px;
 }
 
-#new-projects-button {
+#new-project-button {
   width: 250px;
   padding: 10px 40px;
   text-align: left;
-  transition: transform 0.3s ease, background-color 0.1s ease;
+  transition:
+    transform 0.3s ease,
+    background-color 0.1s ease;
   background-color: #fbbf24;
   border: 2px solid #1e1e21;
   border-radius: 12px;
@@ -159,7 +169,7 @@ h6 {
   margin-bottom: 20px;
 }
 
-#new-projects-button:hover {
+#new-project-button:hover {
   transform: translate(-3px, -3px);
   background-color: #fac94c;
 }
@@ -170,11 +180,13 @@ h6 {
   text-align: center;
   border-radius: 50px;
   background-color: #1e1e21;
-  color: green;
   color: white;
   justify-self: flex-end;
-  margin: 20px 40px;
   transition: transform 0.2s ease;
+  margin: 0;
+  position: absolute;
+  top: 20px;
+  right: 40px;
 }
 
 .new-task-button:hover {
@@ -190,7 +202,9 @@ h6 {
   border-radius: 12px;
   outline: 2px solid #1e1e21;
   box-shadow: 4px 4px 0px #1e1e21;
-  transition: transform 0.3s ease, background-color 0.1s ease;
+  transition:
+    transform 0.3s ease,
+    background-color 0.1s ease;
 }
 
 .delete-project-button:hover {
@@ -201,6 +215,10 @@ h6 {
 .task-cards-container {
   display: flex;
   gap: 10px;
+  align-self: flex-start;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  padding-left: 20px;
 }
 
 .task-card {
@@ -321,4 +339,61 @@ h6 {
   border-radius: 20px;
   border: 2px solid #1e1e21;
   padding: 5px;
+}
+
+#add-project-card {
+  display: none;
+  justify-self: center;
+  align-self: center;
+  position: absolute;
+  background-color: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1100;
+}
+
+#project-title {
+  border: 1px solid #1e1e21;
+  border-radius: 10px;
+  padding: 5px;
+  margin: 5px 0px 5px 0px;
+}
+
+#save-project,
+#cancel-project {
+  text-align: center;
+  padding: 5px;
+  border-radius: 5px;
+  border: 1px solid #1e1e21;
+  background-color: white;
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+#save-project:hover,
+#cancel-project:hover {
+  background-color: #1e1e21;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  color: white;
+}
+
+.smart-sort-body-title {
+  position: static;
+  justify-self: flex-start;
+  /* margin: 20px 40px; */
+}
+
+.project-title {
+  display: block;
+  font-size: 2em;
+  font-weight: bold;
+  unicode-bidi: isolate;
+  width: 200px;
 }

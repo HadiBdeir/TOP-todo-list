@@ -5,6 +5,7 @@ import todaysTasksClick from "./todays-task.js";
 import weeksTasksClick from "./this-week-task.js";
 import importantTasksClick from "./important-task.js";
 import "./select-smart-task.js";
+import addProjectButton from './add-project-button.js';
 
 const todoListApp = document.querySelector("#todo-list-app");
 
@@ -27,17 +28,19 @@ highPriorityTasks.classList.add("side-bar-item-smart-sort");
 
 const projectsCardBody = document.querySelector("#projects-body");
 
-const addProjectsButton = document.querySelector("#new-projects-button");
-let project;
+const addProjectsButton = document.querySelector("#new-project-button");
+const addProjectsCard = document.getElementById("new-projects-card");
 
 document.addEventListener("DOMContentLoaded", () => {
   allTasksClick();
   todaysTasksClick();
   weeksTasksClick();
   importantTasksClick();
-  addProjectsButton.addEventListener("click", () => {
-    project = prompt("Project Name:");
-    console.log(project);
-    displayProjects(project, projectsCardBody);
-  });
+  addProjectButton();
+  // addProjectsButton.addEventListener("click", () => {
+    // console.log("addProjectsButton is happening.");
+    // addProjectsCard.style.display = "flex";
+    // showNewProjectCard();
+    // displayProjects(project, projectsCardBody);
+  // });
 });

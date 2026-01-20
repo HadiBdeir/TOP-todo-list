@@ -6,7 +6,7 @@ export default function (taskCardsContainer, projectInfo, mainBody) {
     console.log("For each is running");
 
     // task.projectID = projectInfo.id;
-    console.log(task.projectID);
+    // console.log(task.projectID);
 
     const taskTitle = document.createElement("h2");
     const taskDescription = document.createElement("p");

@@ -15,6 +15,7 @@ export default function allTasksClick() {
 
     const title = document.createElement("h1");
     title.textContent = "All";
+    title.classList.add("smart-sort-body-title");
 
     mainBody.append(title, taskCardsContainer);
 

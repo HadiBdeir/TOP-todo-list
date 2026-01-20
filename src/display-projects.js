@@ -29,6 +29,12 @@ export default function displayProjects(projectName, projectsCardBody) {
   project.addEventListener("click", () => {
     mainBody.textContent = "";
 
+    const displayProjectName = document.createElement("p");
+    displayProjectName.textContent = projectName;
+    displayProjectName.classList.add("project-title");
+
+    mainBody.append(displayProjectName);
+
     addTaskButton(taskCardsContainer, mainBody, projectInfo);
     addTask(taskCardsContainer, projectInfo, mainBody);
 
